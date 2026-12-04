@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Run Extension", "type": "extensionHost", "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}"],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"], "preLaunchTask": "npm: build" },
+    { "name": "Run Extension (fixtures)", "type": "extensionHost", "request": "launch",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/test/fixtures/workspace"],
+      "env": { "CLAUDE_SESSIONS_HOME": "${workspaceFolder}/test/fixtures/home" },
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"], "preLaunchTask": "npm: build" }
+  ]
+}

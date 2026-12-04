@@ -1,0 +1,24 @@
+{
+  "_source": "VS Code default keybindings docs (https://code.visualstudio.com/docs/reference/default-keybindings), ctrl+alt / three-modifier entries, plus claude-code 2.1.318 package.json contributes.keybindings. Docs list macOS and Windows/Linux keys separately; 'platform' marks where each applies.",
+  "keybindings": [
+    { "key": "ctrl+alt+down", "platform": "win", "command": "editor.action.insertCursorBelow" },
+    { "key": "ctrl+alt+up", "platform": "win", "command": "editor.action.insertCursorAbove" },
+    { "key": "ctrl+shift+alt+down", "platform": "linux", "command": "editor.action.copyLinesDownAction" },
+    { "key": "ctrl+shift+alt+up", "platform": "linux", "command": "editor.action.copyLinesUpAction" },
+    { "key": "shift+alt+down", "platform": "win", "command": "editor.action.copyLinesDownAction" },
+    { "key": "shift+alt+up", "platform": "win", "command": "editor.action.copyLinesUpAction" },
+    { "key": "shift+alt+down", "platform": "mac", "command": "editor.action.copyLinesDownAction" },
+    { "key": "shift+alt+up", "platform": "mac", "command": "editor.action.copyLinesUpAction" },
+    { "key": "ctrl+cmd+shift+right", "platform": "mac", "command": "editor.action.smartSelect.expand" },
+    { "key": "ctrl+cmd+shift+left", "platform": "mac", "command": "editor.action.smartSelect.shrink" },
+    { "key": "ctrl+shift+alt+i", "platform": "linux", "command": "workbench.action.chat.openAgent" },
+    { "key": "ctrl+shift+alt+l", "platform": "all", "command": "workbench.action.quickchat.toggle" },
+    { "key": "alt+k", "platform": "all", "command": "claude-vscode (editorTextFocus)" },
+    { "key": "cmd+escape", "platform": "mac", "command": "claude-vscode" },
+    { "key": "cmd+shift+escape", "platform": "mac", "command": "claude-vscode" },
+    { "key": "cmd+alt+k", "platform": "mac", "command": "claude-vscode (editorTextFocus)" },
+    { "key": "cmd+n", "platform": "mac", "command": "claude-vscode" },
+    { "key": "ctrl+alt+f", "platform": "all", "command": "claude-vscode" },
+    { "key": "cmd+shift+t", "platform": "mac", "command": "claude-vscode" }
+  ]
+}

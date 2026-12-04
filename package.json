@@ -1,0 +1,216 @@
+{
+  "name": "claude-sessions",
+  "displayName": "Claude Sessions",
+  "description": "Every Claude Code session of this workspace as a card in the secondary side bar.",
+  "version": "0.1.0",
+  "publisher": "tobiasbodor",
+  "private": true,
+  "license": "MIT",
+  "author": "Tobias Bodor <tobias.bodor@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/btobi/vscode-claude-sessions-sidebar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/btobi/vscode-claude-sessions-sidebar/issues"
+  },
+  "homepage": "https://github.com/btobi/vscode-claude-sessions-sidebar#readme",
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeSessions.installHooks",
+        "title": "Claude Sessions: Install Hooks"
+      },
+      {
+        "command": "claudeSessions.removeHooks",
+        "title": "Claude Sessions: Remove Hooks"
+      },
+      {
+        "command": "claudeSessions.next",
+        "title": "Claude Sessions: Next Session"
+      },
+      {
+        "command": "claudeSessions.previous",
+        "title": "Claude Sessions: Previous Session"
+      },
+      {
+        "command": "claudeSessions.nextWaiting",
+        "title": "Claude Sessions: Next Waiting Session"
+      },
+      {
+        "command": "claudeSessions.markActiveDone",
+        "title": "Claude Sessions: Mark Active Session Done"
+      },
+      {
+        "command": "claudeSessions.focus",
+        "title": "Claude Sessions: Focus Panel"
+      },
+      {
+        "command": "claudeSessions.focusFilter",
+        "title": "Claude Sessions: Filter Sessions"
+      },
+      {
+        "command": "claudeSessions.doctor",
+        "title": "Claude Sessions: Doctor"
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "claudeSessions",
+          "title": "Claude Sessions",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claudeSessions": [
+        {
+          "type": "webview",
+          "id": "claudeSessions.panel",
+          "name": "Sessions"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "claudeSessions.next",
+        "key": "ctrl+alt+shift+n",
+        "mac": "ctrl+alt+cmd+down"
+      },
+      {
+        "command": "claudeSessions.previous",
+        "key": "ctrl+alt+shift+p",
+        "mac": "ctrl+alt+cmd+up"
+      },
+      {
+        "command": "claudeSessions.nextWaiting",
+        "key": "ctrl+alt+shift+w",
+        "mac": "ctrl+alt+cmd+w"
+      },
+      {
+        "command": "claudeSessions.markActiveDone",
+        "key": "ctrl+alt+shift+d",
+        "mac": "ctrl+alt+cmd+d"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Sessions",
+      "properties": {
+        "claudeSessions.compact": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show session cards in a compact layout."
+        },
+        "claudeSessions.animations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Animate session cards when they appear, move between sections, or are marked done."
+        },
+        "claudeSessions.sweepDurationMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 0,
+          "maximum": 3000,
+          "description": "Duration (ms) of the light sweep across a card that just turned unread. 0 turns the sweep off. Only plays while animations are on."
+        },
+        "claudeSessions.unreadSparkle": {
+          "type": "string",
+          "enum": ["off", "glitter", "ping", "levelUp"],
+          "enumDescriptions": [
+            "Just the light sweep, no sparkle.",
+            "Glowing stars and twinkling dots in the sweep's wake.",
+            "Glitter, then the status dot pulses and rings out and the border flashes once.",
+            "Ping, plus a burst of stars from the status dot and a small bounce of the card."
+          ],
+          "default": "ping",
+          "description": "Sparkle on the light sweep when a card turns unread. Plays only while the sweep does (animations on, sweepDurationMs above 0)."
+        },
+        "claudeSessions.warnAt": {
+          "type": "number",
+          "default": 70,
+          "description": "Context usage (%) at which a card shows a warning."
+        },
+        "claudeSessions.splitAt": {
+          "type": "number",
+          "default": 85,
+          "description": "Context usage (%) at which a card suggests splitting the session."
+        },
+        "claudeSessions.contextWindows": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Context window size in tokens per model id, overriding the built-in guess."
+        },
+        "claudeSessions.retentionDays": {
+          "type": "number",
+          "default": 14,
+          "minimum": 1,
+          "description": "Days to keep session event files before they are pruned."
+        },
+        "claudeSessions.showEnded": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show ended sessions (in Waiting on you, or in Stale when grouping by recency)."
+        },
+        "claudeSessions.grouping": {
+          "type": "string",
+          "enum": ["recency", "status"],
+          "enumDescriptions": [
+            "One Current section with a fixed order by creation, plus Stale for sessions idle longer than the window and ended sessions.",
+            "Separate Waiting on you and Working sections."
+          ],
+          "default": "recency",
+          "description": "How session cards are grouped."
+        },
+        "claudeSessions.recencyWindowMinutes": {
+          "type": "number",
+          "default": 120,
+          "minimum": 1,
+          "description": "Recency grouping: minutes without activity after which a session that is not working moves to Stale."
+        },
+        "claudeSessions.recencySort": {
+          "type": "string",
+          "enum": ["createdDesc", "createdAsc"],
+          "enumDescriptions": ["Newest session first.", "Oldest session first."],
+          "default": "createdDesc",
+          "description": "Recency grouping: order of the Current section by session creation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:int": "tsc -p tsconfig.int.json && npm run build && vscode-test",
+    "bench": "node scripts/bench.mjs",
+    "package": "vsce package --no-dependencies",
+    "install:local": "npm run build && npm run package -- -o claude-sessions.vsix && code --install-extension claude-sessions.vsix --force",
+    "vscode:uninstall": "node ./dist/uninstall.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.17.0",
+    "@types/vscode": "1.106.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

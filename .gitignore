@@ -1,0 +1,13 @@
+node_modules/
+out/
+dist/
+*.vsix
+.vscode-test/
+coverage/
+.claude/settings.local.json
+.DS_Store
+.superpowers/
+
+# local dev state
+test/fixtures/home/
+.claude/worktrees/

@@ -1,0 +1,6 @@
+{"type":"user","isSidechain":false,"message":{"role":"user","content":"x"}}
+{"type":"assistant","isSidechain":false,"message":{"model":"claude-old","usage":{"input_tokens":1,"cache_creation_input_tokens":2,"cache_read_input_tokens":3,"output_tokens":4}},"gitBranch":"old"}
+{"type":"ai-title","aiTitle":"First title"}
+{"type":"assistant","isSidechain":false,"message":{"model":"claude-opus-test","usage":{"input_tokens":2,"cache_creation_input_tokens":1335,"cache_read_input_tokens":70038,"output_tokens":9}},"requestedModel":"opus","effort":"high","gitBranch":"feature/x","cwd":"/home/user/proj","entrypoint":"cli","version":"2.1.318"}
+{"type":"ai-title","aiTitle":"Newest title"}
+{"type":"custom-title","customTitle":"My name"}
